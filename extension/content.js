@@ -274,6 +274,9 @@
     let startX, startY, origLeft, origTop, activePointer = null;
 
     handle.addEventListener('pointerdown', (e) => {
+      // Don't start a drag from interactive controls (e.g. the close button):
+      // pointer capture would retarget the click to the handle.
+      if (e.target.closest('button')) return;
       activePointer = e.pointerId;
       handle.setPointerCapture(activePointer);
       startX = e.clientX;
